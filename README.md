@@ -1,60 +1,74 @@
-# Discord Moderation Bot
+# The Chill Corner Bot
 
-A powerful Discord.js v14 moderation bot with slash commands, gallery protection, and utility features.
+Bot Discord de modération écrit avec discord.js v14. Il est né d'un besoin concret : le salon galerie d'un serveur se remplissait de messages texte, et il fallait le nettoyer automatiquement.
 
-## Features
+![Node.js](https://img.shields.io/badge/Node.js-16.11%2B-339933?logo=nodedotjs&logoColor=white)
+![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?logo=discord&logoColor=white)
+![DeepL](https://img.shields.io/badge/API-DeepL-0F2B46)
+![OpenWeather](https://img.shields.io/badge/API-OpenWeatherMap-EB6E4B)
 
-- **Gallery Channel Guard**: Automatically deletes messages without attachments or URLs in a specified channel.
-- **Moderation Commands**:
-  - `/kick`: Kick a member with a reason.
-  - `/ban`: Ban a member with a reason.
-  - `/mute`: Timeout a member for a specific duration.
-  - `/clear`: Bulk delete messages.
-- **Fun & Utility Commands**:
-  - `/meme`: Fetch a random meme from Reddit.
-  - `/météo`: Get current weather for a city.
-  - `/translate`: Translate text using DeepL.
+## Fonctionnalités
 
-## Prerequisites
+**Protection du salon galerie** : tout message sans pièce jointe ni lien posté dans le salon configuré est supprimé, et son auteur reçoit un message privé d'explication.
 
-- [Node.js](https://nodejs.org/) (v16.11.0 or higher)
-- A Discord Bot Token (from [Discord Developer Portal](https://discord.com/developers/applications))
-- OpenWeatherMap API Key (optional, for `/météo`)
-- DeepL API Key (optional, for `/translate`)
+**Commandes slash**
 
-## Setup
+| Commande | Rôle |
+|---|---|
+| `/purge` | Menu guidé : choix du salon, puis du type de messages à supprimer (images, liens, messages de bots ou texte seul) |
+| `/clear` | Suppression en masse de 1 à 100 messages dans le salon courant |
+| `/kick` | Expulser un membre, avec un motif |
+| `/ban` | Bannir un membre, avec un motif |
+| `/mute` | Exclusion temporaire (timeout natif de Discord) pour une durée en minutes |
+| `/translate` | Traduction d'un texte vers une langue cible avec l'API DeepL |
+| `/météo` | Météo actuelle d'une ville avec l'API OpenWeatherMap |
+| `/meme` | Un mème au hasard |
 
-1. Clone the repository and navigate to the project folder.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Rename `.env` (or create it) and fill in your credentials:
-   ```env
-   BOT_TOKEN=your_bot_token
-   CLIENT_ID=your_client_id
-   GALLERY_CHANNEL_ID=your_gallery_channel_id
-   GEMINI_API_KEY=your_gemini_api_key
-   OPENWEATHER_API_KEY=your_openweather_api_key
-   DEEPL_API_KEY=your_deepl_api_key
-   ```
-4. Register slash commands:
-   ```bash
-   node deploy-commands.js
-   ```
-5. Start the bot:
-   ```bash
-   node src/index.js
-   ```
+Les commandes de modération ne sont proposées qu'aux membres qui ont la permission Discord correspondante (gérer les messages, expulser, bannir…).
 
-## Project Structure
+## Architecture
 
-- `src/index.js`: Entry point.
-- `src/commands/`: Command definitions organized by category.
-- `src/events/`: Event listeners (e.g., `ready`, `interactionCreate`, `messageCreate`).
-- `src/handlers/`: Logic for loading commands and events.
-- `deploy-commands.js`: Script to register slash commands globally.
+Les commandes et les événements sont chargés automatiquement au démarrage : ajouter une commande revient à déposer un fichier dans `src/commands/<catégorie>/`.
 
-## License
+```
+├── deploy-commands.js        # Enregistre les commandes slash auprès de Discord
+└── src/
+    ├── index.js              # Point d'entrée
+    ├── handlers/             # Chargement automatique des commandes et des événements
+    ├── events/               # ready, interactionCreate, messageCreate (protection de la galerie)
+    └── commands/
+        ├── moderation/       # purge, clear, kick, ban, mute
+        ├── utility/          # translate, météo
+        └── fun/              # meme
+```
 
-ISC
+## Installation
+
+**Prérequis :** Node.js 16.11 ou plus, et une application Discord créée sur le [portail développeur](https://discord.com/developers/applications).
+
+```bash
+git clone https://github.com/medazero01-art/thechillcornerbot.git
+cd thechillcornerbot
+npm install
+```
+
+Créer un fichier `.env` à la racine :
+
+```env
+BOT_TOKEN=jeton_du_bot
+CLIENT_ID=identifiant_de_l_application
+GALLERY_CHANNEL_ID=identifiant_du_salon_galerie
+OPENWEATHER_API_KEY=cle_openweathermap   # facultatif, pour /météo
+DEEPL_API_KEY=cle_deepl                  # facultatif, pour /translate
+```
+
+Enregistrer les commandes, puis démarrer le bot :
+
+```bash
+node deploy-commands.js
+node src/index.js
+```
+
+## Auteur
+
+**Ayoub Touat** · [@medazero01-art](https://github.com/medazero01-art)
